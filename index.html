@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catatan Keuangan — Modern</title>
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo">Rp</div>
+        <div class="brand-text">
+          <div class="title">Catatan <span class="accent">Keuangan</span></div>
+          <div class="subtitle">Pribadi • Lokal</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="hamb" id="hamb">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#ringkasan" class="nav-link">Ringkasan</a></li>
+          <li><a href="#form" class="nav-link">Tambah</a></li>
+          <li><a href="#transaksi" class="nav-link">Transaksi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- SUMMARY -->
+    <section id="ringkasan" class="card summary-card">
+      <div class="summary-head">
+        <h1>Ringkasan Keuangan</h1>
+        <p class="muted">Intisari pemasukan dan pengeluaran Anda.</p>
+      </div>
+
+      <div class="summary-stats">
+        <div class="stat card-sm">
+          <div class="stat-title">Total Pemasukan</div>
+          <div class="stat-value" id="totalIncome">Rp 0</div>
+        </div>
+        <div class="stat card-sm">
+          <div class="stat-title">Total Pengeluaran</div>
+          <div class="stat-value" id="totalExpense">Rp 0</div>
+        </div>
+        <div class="stat card-sm">
+          <div class="stat-title">Saldo</div>
+          <div class="stat-value" id="balance">Rp 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section id="form" class="card form-card">
+      <div class="card-header">
+        <h2 id="formTitle">Tambah Transaksi</h2>
+        <div class="muted small" id="editModeLabel" style="display:none;">Mode edit aktif</div>
+      </div>
+
+      <form id="txForm" class="tx-form" autocomplete="off">
+        <input type="hidden" id="txId" />
+
+        <div class="row">
+          <div class="col">
+            <label for="date">Tanggal</label>
+            <input id="date" type="date" required />
+          </div>
+          <div class="col">
+            <label for="type">Tipe</label>
+            <select id="type" required>
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="category">Kategori</label>
+            <input id="category" type="text" placeholder="Gaji, Makan, Transport..." required />
+          </div>
+          <div class="col">
+            <label for="amount">Jumlah (IDR)</label>
+            <input id="amount" type="number" min="0" step="100" placeholder="50000" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-full">
+            <label for="note">Catatan (opsional)</label>
+            <input id="note" type="text" placeholder="Contoh: gaji september / makan siang" />
+          </div>
+        </div>
+
+        <div class="row actions">
+          <button class="btn primary" type="submit" id="saveBtn">Simpan</button>
+          <button class="btn ghost" type="button" id="cancelEditBtn" style="display:none">Batal</button>
+          <button class="btn secondary" type="button" id="clearAllBtn">Hapus Semua</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section id="transaksi" class="card table-card">
+      <div class="card-header">
+        <h2>Transaksi</h2>
+        <div class="toolbar">
+          <input id="search" placeholder="Cari kategori / catatan..." />
+          <select id="filterType">
+            <option value="all">Semua tipe</option>
+            <option value="income">Pemasukan</option>
+            <option value="expense">Pengeluaran</option>
+          </select>
+          <select id="sortBy">
+            <option value="date_desc">Terbaru</option>
+            <option value="date_asc">Terlama</option>
+            <option value="amount_desc">Nominal besar</option>
+            <option value="amount_asc">Nominal kecil</option>
+          </select>
+          <input id="from" type="date" />
+          <input id="to" type="date" />
+          <button class="btn" id="exportCsv">Ekspor CSV</button>
+          <label class="btn file-label">
+            Impor JSON
+            <input id="importFile" type="file" accept="application/json" style="display:none" />
+          </label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tx-table" id="txTable">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Tipe</th>
+              <th>Kategori</th>
+              <th>Catatan</th>
+              <th class="text-right">Jumlah</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="txBody">
+            <!-- rows via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© Catatan Keuangan — Data tersimpan lokal di browser</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
